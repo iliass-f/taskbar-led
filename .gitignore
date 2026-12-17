@@ -1,0 +1,19 @@
+# Local build / release output
+release/
+*.zip
+
+# Visual Studio / .NET scratch files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Local runtime data (kept in %APPDATA%\TaskbarLed, never in the repo)
+settings.ini
+error.log
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
