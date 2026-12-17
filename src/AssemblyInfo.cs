@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("Taskbar LED")]
-[assembly: AssemblyDescription("Classic drive-activity LED for the Windows 11 notification area")]
+[assembly: AssemblyDescription("Drive-activity LED, CPU/RAM gauges and network arrows for the Windows 11 notification area")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Taskbar LED")]
 [assembly: AssemblyProduct("Taskbar LED")]
@@ -10,5 +10,5 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]

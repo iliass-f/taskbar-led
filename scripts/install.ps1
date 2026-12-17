@@ -30,11 +30,11 @@ $installGuide = Join-Path $root "INSTALL.md"
 if (Test-Path -LiteralPath $installGuide) {
     Copy-Item -LiteralPath $installGuide -Destination (Join-Path $installDir "INSTALL.md") -Force
 }
-$preview = Join-Path $root "docs\icon-states.png"
-if (Test-Path -LiteralPath $preview) {
+$docsSource = Join-Path $root "docs"
+if (Test-Path -LiteralPath $docsSource) {
     $docsDir = Join-Path $installDir "docs"
     New-Item -ItemType Directory -Path $docsDir -Force | Out-Null
-    Copy-Item -LiteralPath $preview -Destination (Join-Path $docsDir "icon-states.png") -Force
+    Copy-Item -Path (Join-Path $docsSource "*.png") -Destination $docsDir -Force
 }
 
 # Start Menu shortcut (per-user).
@@ -45,7 +45,7 @@ $shortcut = $shell.CreateShortcut($shortcutPath)
 $shortcut.TargetPath = $target
 $shortcut.WorkingDirectory = $installDir
 $shortcut.IconLocation = "$target,0"
-$shortcut.Description = "Classic drive-activity LED for the Windows 11 notification area"
+$shortcut.Description = "Drive-activity LED, CPU/RAM gauges and network arrows for the Windows 11 notification area"
 $shortcut.Save()
 
 # Start with Windows (per-user, HKCU; no admin rights needed).
@@ -67,10 +67,11 @@ Write-Host ("  Program : {0}" -f $target)
 Write-Host ("  Shortcut: {0}" -f $shortcutPath)
 Write-Host ("  Startup : {0}" -f $(if ($NoAutostart) { "not changed" } else { "enabled (HKCU Run\TaskbarLed)" }))
 Write-Host ""
-Write-Host "Pin the LED next to your clock:"
+Write-Host "Pin the icons next to your clock (Windows may put new tray icons in the ^ overflow):"
 Write-Host "  1. Click the ^ (Show hidden icons) button on the taskbar."
-Write-Host "  2. Drag the LED icon onto the taskbar, or open Settings > Personalization >"
-Write-Host "     Taskbar > Other system tray icons and switch 'Taskbar LED' on."
+Write-Host "  2. Drag each Taskbar LED icon onto the taskbar: Disk LED, CPU, RAM, Upload, Download."
+Write-Host "     Or open Settings > Personalization > Taskbar > Other system tray icons and"
+Write-Host "     switch the Taskbar LED icons on."
 Write-Host ""
-Write-Host "Hover the icon for live read/write speeds; right-click it for LED style,"
-Write-Host "sensitivity, Pause/Resume, Start with Windows and Exit."
+Write-Host "Hover an icon for live values. Right-click any icon for: Pause disk LED,"
+Write-Host "Tray icons (show/hide each), Disk LED style, Sensitivity, Start with Windows, Exit."

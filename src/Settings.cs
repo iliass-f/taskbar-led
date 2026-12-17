@@ -25,6 +25,25 @@ namespace TaskbarLed
         public LedMode Mode = LedMode.Classic;
         public Sensitivity Sensitivity = Sensitivity.Balanced;
         public bool Paused = false;
+        public bool ShowDisk = true;
+        public bool ShowCpu = true;
+        public bool ShowRam = true;
+        public bool ShowUpload = true;
+        public bool ShowDownload = true;
+
+        public int VisibleIconCount
+        {
+            get
+            {
+                int n = 0;
+                if (ShowDisk) n++;
+                if (ShowCpu) n++;
+                if (ShowRam) n++;
+                if (ShowUpload) n++;
+                if (ShowDownload) n++;
+                return n;
+            }
+        }
     }
 
     public static class AppLog
@@ -103,6 +122,31 @@ namespace TaskbarLed
                             s.Paused = paused;
                         }
                     }
+                    else if (string.Equals(key, "ShowDisk", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool flag;
+                        if (bool.TryParse(value, out flag)) s.ShowDisk = flag;
+                    }
+                    else if (string.Equals(key, "ShowCpu", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool flag;
+                        if (bool.TryParse(value, out flag)) s.ShowCpu = flag;
+                    }
+                    else if (string.Equals(key, "ShowRam", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool flag;
+                        if (bool.TryParse(value, out flag)) s.ShowRam = flag;
+                    }
+                    else if (string.Equals(key, "ShowUpload", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool flag;
+                        if (bool.TryParse(value, out flag)) s.ShowUpload = flag;
+                    }
+                    else if (string.Equals(key, "ShowDownload", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool flag;
+                        if (bool.TryParse(value, out flag)) s.ShowDownload = flag;
+                    }
                 }
             }
             catch (Exception ex)
@@ -123,6 +167,11 @@ namespace TaskbarLed
                 sb.AppendLine("Mode=" + s.Mode.ToString());
                 sb.AppendLine("Sensitivity=" + s.Sensitivity.ToString());
                 sb.AppendLine("Paused=" + (s.Paused ? "True" : "False"));
+                sb.AppendLine("ShowDisk=" + (s.ShowDisk ? "True" : "False"));
+                sb.AppendLine("ShowCpu=" + (s.ShowCpu ? "True" : "False"));
+                sb.AppendLine("ShowRam=" + (s.ShowRam ? "True" : "False"));
+                sb.AppendLine("ShowUpload=" + (s.ShowUpload ? "True" : "False"));
+                sb.AppendLine("ShowDownload=" + (s.ShowDownload ? "True" : "False"));
                 File.WriteAllText(FilePath, sb.ToString(), new UTF8Encoding(false));
             }
             catch (Exception ex)
@@ -157,6 +206,20 @@ namespace TaskbarLed
                 return 1.0;
             }
             return 3.5;
+        }
+
+        // Network throughput (bytes/sec, separately for upload and download) at which the arrows start to glow.
+        public static double NetworkThresholdFor(Sensitivity s)
+        {
+            if (s == Sensitivity.Calm)
+            {
+                return 512.0 * 1024.0;           // 512 KB/s: only noticeable transfers
+            }
+            if (s == Sensitivity.Sensitive)
+            {
+                return 4.0 * 1024.0;             // 4 KB/s: catch small packets
+            }
+            return 32.0 * 1024.0;                // 32 KB/s: balanced
         }
     }
 
