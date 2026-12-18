@@ -35,6 +35,7 @@ if (Test-Path -LiteralPath $docsSource) {
     $docsDir = Join-Path $installDir "docs"
     New-Item -ItemType Directory -Path $docsDir -Force | Out-Null
     Copy-Item -Path (Join-Path $docsSource "*.png") -Destination $docsDir -Force
+    Copy-Item -Path (Join-Path $docsSource "*.gif") -Destination $docsDir -Force -ErrorAction SilentlyContinue
 }
 
 # Start Menu shortcut (per-user).

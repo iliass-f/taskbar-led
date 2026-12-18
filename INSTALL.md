@@ -2,6 +2,11 @@
 
 Taskbar LED is a **per-user** Windows app: no administrator rights, no setup wizard, no runtime downloads, no background services. The whole app is one small `.exe` plus a couple of PowerShell scripts that put it in place.
 
+> [!TIP]
+> **New here?** Watch the 11-second tour first: all five icons reacting to a real download, CPU load, upload and disk writes, then settling back down. It's in the repository [README](README.md) and saved as [docs/demo.gif](docs/demo.gif).
+
+![Taskbar LED demo](docs/demo.gif)
+
 - **Requirements:** Windows 10 or Windows 11 (64-bit). Windows 11 already includes everything needed (.NET Framework 4.8 and PowerShell).
 - **What you get:** up to five icon-only indicators in the notification area (system tray) next to the clock — a flashing disk LED plus CPU and RAM ring gauges and upload/download arrow LEDs. There is no window.
 - **Repository:** [github.com/iliass-f/taskbar-led](https://github.com/iliass-f/taskbar-led) (private)
